@@ -1,0 +1,274 @@
+{
+  "projectId": "YOUR_APPWRITE_PROJECT_ID",
+  "projectName": "UoG Student Feedback AI",
+  "databases": [
+    {
+      "$id": "uog_feedback_db",
+      "name": "UoG Student Feedback DB",
+      "enabled": true
+    }
+  ],
+  "collections": [
+    {
+      "$id": "users",
+      "databaseId": "uog_feedback_db",
+      "name": "Users",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "userId", "type": "string", "size": 128, "required": true },
+        { "key": "fullName", "type": "string", "size": 120, "required": true },
+        { "key": "email", "type": "string", "size": 160, "required": true },
+        { "key": "role", "type": "string", "size": 40, "required": true },
+        { "key": "studentIdNumber", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "collegeId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "collegeName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "departmentId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "departmentName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "programId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "academicYear", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "semester", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "preferredLanguage", "type": "string", "size": 10, "required": false, "default": "en" },
+        { "key": "activeStatus", "type": "boolean", "required": false, "default": true }
+      ],
+      "indexes": [
+        { "key": "idx_user_id", "type": "key", "attributes": ["userId"] },
+        { "key": "idx_role", "type": "key", "attributes": ["role"] }
+      ]
+    },
+    {
+      "$id": "staff_directory",
+      "databaseId": "uog_feedback_db",
+      "name": "Staff Directory",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "userId", "type": "string", "size": 128, "required": true },
+        { "key": "fullName", "type": "string", "size": 120, "required": true },
+        { "key": "role", "type": "string", "size": 40, "required": true },
+        { "key": "collegeId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "departmentId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "activeStatus", "type": "boolean", "required": false, "default": true }
+      ],
+      "indexes": [
+        { "key": "idx_staff_active", "type": "key", "attributes": ["activeStatus"] }
+      ]
+    },
+    {
+      "$id": "institutional_units",
+      "databaseId": "uog_feedback_db",
+      "name": "Institutional Units",
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")",
+        "delete(\"users\")"
+      ],
+      "attributes": [
+        { "key": "unitType", "type": "string", "size": 40, "required": true },
+        { "key": "code", "type": "string", "size": 50, "required": true },
+        { "key": "nameEn", "type": "string", "size": 180, "required": true },
+        { "key": "nameAm", "type": "string", "size": 180, "required": true },
+        { "key": "parentId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "campus", "type": "string", "size": 120, "required": false, "default": "" },
+        { "key": "activeStatus", "type": "boolean", "required": false, "default": true },
+        { "key": "demoData", "type": "boolean", "required": false, "default": false },
+        { "key": "createdByUid", "type": "string", "size": 128, "required": false, "default": "" }
+      ],
+      "indexes": [
+        { "key": "idx_unit_active", "type": "key", "attributes": ["activeStatus"] }
+      ]
+    },
+    {
+      "$id": "feedback",
+      "databaseId": "uog_feedback_db",
+      "name": "Feedback",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "authorId", "type": "string", "size": 128, "required": true },
+        { "key": "authorLabel", "type": "string", "size": 120, "required": false, "default": "" },
+        { "key": "anonymousSubmission", "type": "boolean", "required": false, "default": false },
+        { "key": "collegeId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "collegeName", "type": "string", "size": 160, "required": false, "default": "" },
+        { "key": "departmentId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "departmentName", "type": "string", "size": 160, "required": false, "default": "" },
+        { "key": "programName", "type": "string", "size": 140, "required": false, "default": "" },
+        { "key": "academicYear", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "semester", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "courseCode", "type": "string", "size": 50, "required": false, "default": "" },
+        { "key": "courseName", "type": "string", "size": 160, "required": false, "default": "" },
+        { "key": "category", "type": "string", "size": 120, "required": true },
+        { "key": "subject", "type": "string", "size": 180, "required": true },
+        { "key": "description", "type": "string", "size": 2500, "required": true },
+        { "key": "language", "type": "string", "size": 16, "required": false, "default": "en" },
+        { "key": "rating", "type": "integer", "required": true },
+        { "key": "status", "type": "string", "size": 32, "required": true },
+        { "key": "sentiment", "type": "string", "size": 32, "required": true },
+        { "key": "sentimentConfidence", "type": "double", "required": false, "default": 0.0 },
+        { "key": "detectedLanguage", "type": "string", "size": 32, "required": false, "default": "en" },
+        { "key": "keywords", "type": "string", "size": 400, "required": false, "default": "" },
+        { "key": "topic", "type": "string", "size": 160, "required": false, "default": "" },
+        { "key": "aiSummary", "type": "string", "size": 700, "required": false, "default": "" },
+        { "key": "urgencyLevel", "type": "string", "size": 32, "required": false, "default": "MEDIUM" },
+        { "key": "responseNote", "type": "string", "size": 1200, "required": false, "default": "" },
+        { "key": "authorizedViewerUids", "type": "string", "size": 128, "array": true, "required": false },
+        { "key": "institutionalScope", "type": "string", "size": 32, "required": false, "default": "UOG" },
+        { "key": "demoData", "type": "boolean", "required": false, "default": false }
+      ],
+      "indexes": [
+        { "key": "idx_scope", "type": "key", "attributes": ["institutionalScope"] }
+      ]
+    },
+    {
+      "$id": "feedback_history",
+      "databaseId": "uog_feedback_db",
+      "name": "Student Feedback History",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "feedbackId", "type": "string", "size": 128, "required": true },
+        { "key": "ownerUid", "type": "string", "size": 128, "required": true },
+        { "key": "anonymousSubmission", "type": "boolean", "required": false, "default": false },
+        { "key": "collegeName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "departmentName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "courseName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "category", "type": "string", "size": 120, "required": false, "default": "" },
+        { "key": "subject", "type": "string", "size": 180, "required": true },
+        { "key": "description", "type": "string", "size": 2500, "required": true },
+        { "key": "language", "type": "string", "size": 16, "required": false, "default": "en" },
+        { "key": "rating", "type": "integer", "required": true },
+        { "key": "status", "type": "string", "size": 32, "required": true },
+        { "key": "sentiment", "type": "string", "size": 32, "required": true },
+        { "key": "sentimentConfidence", "type": "double", "required": false, "default": 0.0 },
+        { "key": "keywords", "type": "string", "size": 400, "required": false, "default": "" },
+        { "key": "topic", "type": "string", "size": 160, "required": false, "default": "" },
+        { "key": "aiSummary", "type": "string", "size": 700, "required": false, "default": "" }
+      ],
+      "indexes": [
+        { "key": "idx_owner_uid", "type": "key", "attributes": ["ownerUid"] }
+      ]
+    },
+    {
+      "$id": "recommendations",
+      "databaseId": "uog_feedback_db",
+      "name": "Decision Recommendations",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "problemSummary", "type": "string", "size": 600, "required": true },
+        { "key": "aiFindings", "type": "string", "size": 1800, "required": false, "default": "" },
+        { "key": "recommendationText", "type": "string", "size": 1800, "required": true },
+        { "key": "priority", "type": "string", "size": 32, "required": true },
+        { "key": "status", "type": "string", "size": 40, "required": true },
+        { "key": "sourceType", "type": "string", "size": 40, "required": false, "default": "AI_GENERATED" },
+        { "key": "collegeId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "collegeName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "departmentId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "departmentName", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "category", "type": "string", "size": 120, "required": false, "default": "" },
+        { "key": "evidenceCount", "type": "integer", "required": false, "default": 1 },
+        { "key": "managementNotes", "type": "string", "size": 1200, "required": false, "default": "" },
+        { "key": "createdByUid", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "approvedByUid", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "approvedByName", "type": "string", "size": 120, "required": false, "default": "" },
+        { "key": "authorizedViewerUids", "type": "string", "size": 128, "array": true, "required": false },
+        { "key": "institutionalScope", "type": "string", "size": 32, "required": false, "default": "UOG" }
+      ],
+      "indexes": [
+        { "key": "idx_rec_scope", "type": "key", "attributes": ["institutionalScope"] }
+      ]
+    },
+    {
+      "$id": "notifications",
+      "databaseId": "uog_feedback_db",
+      "name": "Notifications",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "titleEn", "type": "string", "size": 180, "required": true },
+        { "key": "titleAm", "type": "string", "size": 180, "required": false, "default": "" },
+        { "key": "messageEn", "type": "string", "size": 1200, "required": true },
+        { "key": "messageAm", "type": "string", "size": 1200, "required": false, "default": "" },
+        { "key": "targetRole", "type": "string", "size": 40, "required": false, "default": "ALL" },
+        { "key": "targetUserId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "audienceScope", "type": "string", "size": 40, "required": true },
+        { "key": "createdByUid", "type": "string", "size": 128, "required": false, "default": "" }
+      ],
+      "indexes": [
+        { "key": "idx_audience", "type": "key", "attributes": ["audienceScope"] },
+        { "key": "idx_target_user", "type": "key", "attributes": ["targetUserId"] }
+      ]
+    },
+    {
+      "$id": "audit_logs",
+      "databaseId": "uog_feedback_db",
+      "name": "Audit Logs",
+      "documentSecurity": true,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")"
+      ],
+      "attributes": [
+        { "key": "actorUid", "type": "string", "size": 128, "required": true },
+        { "key": "actorEmail", "type": "string", "size": 150, "required": false, "default": "" },
+        { "key": "action", "type": "string", "size": 120, "required": true },
+        { "key": "targetCollection", "type": "string", "size": 80, "required": true },
+        { "key": "targetId", "type": "string", "size": 128, "required": false, "default": "" },
+        { "key": "details", "type": "string", "size": 600, "required": false, "default": "" },
+        { "key": "institutionalScope", "type": "string", "size": 32, "required": false, "default": "UOG" }
+      ],
+      "indexes": [
+        { "key": "idx_audit_scope", "type": "key", "attributes": ["institutionalScope"] },
+        { "key": "idx_audit_actor", "type": "key", "attributes": ["actorUid"] }
+      ]
+    },
+    {
+      "$id": "system_config",
+      "databaseId": "uog_feedback_db",
+      "name": "System Config",
+      "documentSecurity": false,
+      "permissions": [
+        "read(\"users\")",
+        "create(\"users\")",
+        "update(\"users\")"
+      ],
+      "attributes": [
+        { "key": "primaryModel", "type": "string", "size": 80, "required": false, "default": "gemini-2.5-flash" },
+        { "key": "fallbackModel", "type": "string", "size": 80, "required": false, "default": "gemini-2.5-flash-lite" },
+        { "key": "bilingualDetectionEnabled", "type": "boolean", "required": false, "default": true },
+        { "key": "allowAnonymousFeedback", "type": "boolean", "required": false, "default": true },
+        { "key": "allowStudentEditPending", "type": "boolean", "required": false, "default": true },
+        { "key": "minConfidenceThreshold", "type": "double", "required": false, "default": 0.65 },
+        { "key": "configScope", "type": "string", "size": 32, "required": false, "default": "UOG" },
+        { "key": "updatedByUid", "type": "string", "size": 128, "required": false, "default": "" }
+      ],
+      "indexes": []
+    }
+  ]
+}

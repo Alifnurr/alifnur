@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">UoG Student Feedback AI</string>
+    <string name="institution_name">University of Gondar</string>
+    <string name="institution_location">Gondar, Amhara Region, Ethiopia</string>
+
+    <!-- Core Navigation & Actions -->
+    <string name="login">Login</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="registration">Registration</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="submit_feedback">Submit Feedback</string>
+    <string name="feedback_history">Feedback History</string>
+    <string name="reports">Reports</string>
+    <string name="recommendations">Recommendations</string>
+    <string name="settings">Settings</string>
+    <string name="analytics">Analytics</string>
+    <string name="notifications">Notifications</string>
+    <string name="profile">Profile</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="language_selection">Language Selection</string>
+    <string name="english">English</string>
+    <string name="amharic">Amharic (አማርኛ)</string>
+    <string name="continue_label">Continue</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+
+    <!-- Splash & Welcome -->
+    <string name="welcome_title">University of Gondar</string>
+    <string name="welcome_subtitle">AI-Powered Student Feedback &amp; Decision Support</string>
+    <string name="welcome_description">Share constructive feedback in English or Amharic. Help strengthen teaching, student services, and campus facilities through evidence-based AI insights.</string>
+    <string name="get_started">Get Started</string>
+    <string name="uog_branding_note">Inspired by the University of Gondar academic colors. Configurable institutional structure.</string>
+
+    <!-- Roles -->
+    <string name="role_student">Student</string>
+    <string name="role_lecturer">Lecturer</string>
+    <string name="role_dept_head">Department Head</string>
+    <string name="role_college_admin">College Administrator</string>
+    <string name="role_sys_admin">System Administrator</string>
+
+    <!-- Sentiment -->
+    <string name="sentiment_positive">Positive</string>
+    <string name="sentiment_negative">Negative</string>
+    <string name="sentiment_neutral">Neutral</string>
+    <string name="sentiment_analysis">AI Sentiment Analysis</string>
+    <string name="confidence_score">Confidence</string>
+    <string name="detected_language">Detected Language</string>
+    <string name="extracted_keywords">Key Terms</string>
+    <string name="identified_topic">Topic</string>
+
+    <!-- Feedback Form -->
+    <string name="college">College / Faculty</string>
+    <string name="department">Department / School</string>
+    <string name="academic_program">Academic Program</string>
+    <string name="academic_year">Academic Year</string>
+    <string name="semester">Semester</string>
+    <string name="course">Course</string>
+    <string name="feedback_category">Feedback Category</string>
+    <string name="feedback_subject">Subject</string>
+    <string name="feedback_description">Feedback Description</string>
+    <string name="feedback_language">Feedback Language</string>
+    <string name="rating">Service Rating</string>
+    <string name="anonymous_option">Submit Anonymously</string>
+    <string name="anonymous_privacy_note">Anonymous mode separates your identity from the institutional record. Lecturers and administrators cannot see who submitted it.</string>
+    <string name="submission_confirmation">Feedback analyzed and submitted securely.</string>
+    <string name="report_technical_issue">Report Technical Problem</string>
+
+    <!-- Validation Messages -->
+    <string name="err_subject_short">Please enter a subject (at least 2 characters).</string>
+    <string name="err_description_short">Please provide a detailed description (at least 5 characters).</string>
+    <string name="err_select_unit">Please select a college and department.</string>
+    <string name="err_name_short">Full name must be at least 2 characters.</string>
+
+    <!-- Decision Support & Admin -->
+    <string name="decision_support">AI Decision Support</string>
+    <string name="generate_ai_recommendations">Analyze &amp; Generate AI Recommendations</string>
+    <string name="ai_suggested_badge">AI-Suggested</string>
+    <string name="management_approved_badge">Management Decision</string>
+    <string name="user_management">User &amp; Role Management</string>
+    <string name="institutional_structure">Institutional Structure</string>
+    <string name="audit_logs">Audit Logs</string>
+    <string name="export_pdf">Export PDF Report</string>
+    <string name="export_excel">Export Excel (CSV)</string>
+    <string name="demo_data_badge">Sample Demo Data (Configurable)</string>
+    <string name="load_demo_dataset">Load Sample UoG Structure &amp; Demo Data</string>
+</resources>

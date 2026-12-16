@@ -1,0 +1,6 @@
+{
+  "name": "UoG Student Feedback AI",
+  "description": "University of Gondar bilingual English and Amharic AI-powered student feedback sentiment analysis and decision support Android application.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

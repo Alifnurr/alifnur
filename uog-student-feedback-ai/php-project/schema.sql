@@ -1,0 +1,163 @@
+-- University of Gondar Student Feedback AI - MySQL Schema (UTF-8 / Amharic ready)
+
+CREATE DATABASE IF NOT EXISTS uog_feedback_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE uog_feedback_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id VARCHAR(64) PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('STUDENT', 'LECTURER', 'DEPARTMENT_HEAD', 'COLLEGE_ADMIN', 'SYSTEM_ADMIN') NOT NULL DEFAULT 'STUDENT',
+  student_id_number VARCHAR(50) NOT NULL DEFAULT '',
+  college_id VARCHAR(64) NOT NULL DEFAULT '',
+  college_name VARCHAR(150) NOT NULL DEFAULT '',
+  department_id VARCHAR(64) NOT NULL DEFAULT '',
+  department_name VARCHAR(150) NOT NULL DEFAULT '',
+  program_id VARCHAR(128) NOT NULL DEFAULT '',
+  academic_year VARCHAR(50) NOT NULL DEFAULT '',
+  semester VARCHAR(50) NOT NULL DEFAULT '',
+  preferred_language ENUM('en', 'am') NOT NULL DEFAULT 'en',
+  active_status TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS institutional_units (
+  id VARCHAR(64) PRIMARY KEY,
+  unit_type ENUM('COLLEGE', 'FACULTY', 'SCHOOL', 'DEPARTMENT', 'PROGRAM', 'COURSE', 'ACADEMIC_YEAR', 'SEMESTER', 'STUDENT_SERVICE', 'ADMIN_SERVICE') NOT NULL,
+  code VARCHAR(50) NOT NULL,
+  name_en VARCHAR(180) NOT NULL,
+  name_am VARCHAR(180) NOT NULL,
+  parent_id VARCHAR(64) NOT NULL DEFAULT '',
+  campus VARCHAR(120) NOT NULL DEFAULT '',
+  active_status TINYINT(1) NOT NULL DEFAULT 1,
+  demo_data TINYINT(1) NOT NULL DEFAULT 0,
+  created_by_uid VARCHAR(64) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_unit_type_active (unit_type, active_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS feedback (
+  id VARCHAR(64) PRIMARY KEY,
+  author_id VARCHAR(64) NOT NULL,
+  author_label VARCHAR(120) NOT NULL,
+  anonymous_submission TINYINT(1) NOT NULL DEFAULT 0,
+  college_id VARCHAR(64) NOT NULL DEFAULT '',
+  college_name VARCHAR(160) NOT NULL DEFAULT '',
+  department_id VARCHAR(64) NOT NULL DEFAULT '',
+  department_name VARCHAR(160) NOT NULL DEFAULT '',
+  program_name VARCHAR(140) NOT NULL DEFAULT '',
+  academic_year VARCHAR(50) NOT NULL DEFAULT '',
+  semester VARCHAR(50) NOT NULL DEFAULT '',
+  course_code VARCHAR(50) NOT NULL DEFAULT '',
+  course_name VARCHAR(160) NOT NULL DEFAULT '',
+  category VARCHAR(120) NOT NULL,
+  subject VARCHAR(180) NOT NULL,
+  description TEXT NOT NULL,
+  language ENUM('en', 'am', 'mixed') NOT NULL DEFAULT 'en',
+  rating TINYINT NOT NULL DEFAULT 3,
+  status ENUM('SUBMITTED', 'UNDER_REVIEW', 'IN_PROGRESS', 'RESOLVED') NOT NULL DEFAULT 'SUBMITTED',
+  sentiment ENUM('POSITIVE', 'NEGATIVE', 'NEUTRAL') NOT NULL DEFAULT 'NEUTRAL',
+  sentiment_confidence DOUBLE NOT NULL DEFAULT 0.0,
+  detected_language VARCHAR(32) NOT NULL DEFAULT 'en',
+  keywords VARCHAR(400) NOT NULL DEFAULT '',
+  topic VARCHAR(160) NOT NULL DEFAULT '',
+  ai_summary VARCHAR(700) NOT NULL DEFAULT '',
+  urgency_level ENUM('LOW', 'MEDIUM', 'HIGH', 'CRITICAL') NOT NULL DEFAULT 'MEDIUM',
+  response_note TEXT NULL,
+  demo_data TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_feedback_status (status),
+  INDEX idx_feedback_sentiment (sentiment),
+  INDEX idx_feedback_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS feedback_history (
+  id VARCHAR(64) PRIMARY KEY,
+  feedback_id VARCHAR(64) NOT NULL,
+  owner_uid VARCHAR(64) NOT NULL,
+  anonymous_submission TINYINT(1) NOT NULL DEFAULT 0,
+  college_name VARCHAR(150) NOT NULL DEFAULT '',
+  department_name VARCHAR(150) NOT NULL DEFAULT '',
+  course_name VARCHAR(150) NOT NULL DEFAULT '',
+  category VARCHAR(120) NOT NULL DEFAULT '',
+  subject VARCHAR(180) NOT NULL,
+  description TEXT NOT NULL,
+  language ENUM('en', 'am', 'mixed') NOT NULL DEFAULT 'en',
+  rating TINYINT NOT NULL DEFAULT 3,
+  status ENUM('SUBMITTED', 'UNDER_REVIEW', 'IN_PROGRESS', 'RESOLVED') NOT NULL DEFAULT 'SUBMITTED',
+  sentiment ENUM('POSITIVE', 'NEGATIVE', 'NEUTRAL') NOT NULL DEFAULT 'NEUTRAL',
+  sentiment_confidence DOUBLE NOT NULL DEFAULT 0.0,
+  keywords VARCHAR(400) NOT NULL DEFAULT '',
+  topic VARCHAR(160) NOT NULL DEFAULT '',
+  ai_summary VARCHAR(700) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_history_owner (owner_uid, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS recommendations (
+  id VARCHAR(64) PRIMARY KEY,
+  problem_summary VARCHAR(600) NOT NULL,
+  ai_findings TEXT NOT NULL,
+  recommendation_text TEXT NOT NULL,
+  priority ENUM('LOW', 'MEDIUM', 'HIGH', 'CRITICAL') NOT NULL DEFAULT 'HIGH',
+  status ENUM('AI_SUGGESTED', 'UNDER_REVIEW', 'APPROVED', 'IN_PROGRESS', 'IMPLEMENTED', 'REJECTED') NOT NULL DEFAULT 'AI_SUGGESTED',
+  source_type VARCHAR(40) NOT NULL DEFAULT 'AI_GENERATED',
+  department_name VARCHAR(150) NOT NULL DEFAULT '',
+  category VARCHAR(120) NOT NULL DEFAULT '',
+  evidence_count INT NOT NULL DEFAULT 1,
+  management_notes TEXT NULL,
+  created_by_uid VARCHAR(64) NOT NULL DEFAULT '',
+  approved_by_uid VARCHAR(64) NOT NULL DEFAULT '',
+  approved_by_name VARCHAR(120) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_rec_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id VARCHAR(64) PRIMARY KEY,
+  title_en VARCHAR(180) NOT NULL,
+  title_am VARCHAR(180) NOT NULL DEFAULT '',
+  message_en TEXT NOT NULL,
+  message_am TEXT NULL,
+  target_role VARCHAR(40) NOT NULL DEFAULT 'ALL',
+  target_user_id VARCHAR(64) NOT NULL DEFAULT '',
+  audience_scope ENUM('PUBLIC_ANNOUNCEMENT', 'USER_DIRECT') NOT NULL DEFAULT 'PUBLIC_ANNOUNCEMENT',
+  created_by_uid VARCHAR(64) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_notif_scope (audience_scope, target_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id VARCHAR(64) PRIMARY KEY,
+  actor_uid VARCHAR(64) NOT NULL,
+  actor_email VARCHAR(160) NOT NULL DEFAULT '',
+  action VARCHAR(120) NOT NULL,
+  target_collection VARCHAR(80) NOT NULL,
+  target_id VARCHAR(128) NOT NULL DEFAULT '',
+  details VARCHAR(600) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_audit_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS system_config (
+  id VARCHAR(64) PRIMARY KEY,
+  primary_model VARCHAR(80) NOT NULL DEFAULT 'gemini-2.5-flash',
+  fallback_model VARCHAR(80) NOT NULL DEFAULT 'gemini-2.5-flash-lite',
+  bilingual_detection_enabled TINYINT(1) NOT NULL DEFAULT 1,
+  allow_anonymous_feedback TINYINT(1) NOT NULL DEFAULT 1,
+  allow_student_edit_pending TINYINT(1) NOT NULL DEFAULT 1,
+  min_confidence_threshold DOUBLE NOT NULL DEFAULT 0.65,
+  updated_by_uid VARCHAR(64) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO system_config (id) VALUES ('ai_settings');

@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">UoG Student Feedback AI</string>
+    <string name="institution_name">ጎንደር ዩኒቨርሲቲ</string>
+    <string name="institution_location">ጎንደር፣ አማራ ክልል፣ ኢትዮጵያ</string>
+
+    <!-- Core Navigation & Actions -->
+    <string name="login">ግባ</string>
+    <string name="sign_in_with_google">በGoogle ይግቡ</string>
+    <string name="registration">ይመዝገቡ</string>
+    <string name="dashboard">ዳሽቦርድ</string>
+    <string name="submit_feedback">አስተያየት ያስገቡ</string>
+    <string name="feedback_history">የአስተያየት ታሪክ</string>
+    <string name="reports">ሪፖርቶች</string>
+    <string name="recommendations">ምክረ ሀሳቦች</string>
+    <string name="settings">ቅንብሮች</string>
+    <string name="analytics">ትንታኔ</string>
+    <string name="notifications">ማሳወቂያዎች</string>
+    <string name="profile">መገለጫ</string>
+    <string name="sign_out">ውጣ</string>
+    <string name="language_selection">የቋንቋ ምርጫ</string>
+    <string name="english">English</string>
+    <string name="amharic">አማርኛ</string>
+    <string name="continue_label">ቀጥል</string>
+    <string name="save">አስቀምጥ</string>
+    <string name="cancel">ሰርዝ</string>
+    <string name="edit">አርትዕ</string>
+    <string name="delete">ሰርዝ</string>
+    <string name="back">ተመለስ</string>
+    <string name="retry">እንደገና ሞክር</string>
+    <string name="refresh">አድስ</string>
+
+    <!-- Splash & Welcome -->
+    <string name="welcome_title">ጎንደር ዩኒቨርሲቲ</string>
+    <string name="welcome_subtitle">በAI የተደገፈ የተማሪዎች አስተያየት ትንተና እና የውሳኔ ድጋፍ ሥርዓት</string>
+    <string name="welcome_description">አስተያየትዎን በአማርኛ ወይም በእንግሊዝኛ ያጋሩ። የመማር ማስተማር፣ የቤተ መጻሕፍት፣ የአይሲቲ እና የግቢ አገልግሎቶችን በመረጃ የተደገፈ ውሳኔ ያሻሽሉ።</string>
+    <string name="get_started">ይጀምሩ</string>
+    <string name="uog_branding_note">በጎንደር ዩኒቨርሲቲ ቀለማት የተነደፈ። ሊዋቀር የሚችል ተቋማዊ መዋቅር።</string>
+
+    <!-- Roles -->
+    <string name="role_student">ተማሪ</string>
+    <string name="role_lecturer">መምህር</string>
+    <string name="role_dept_head">የትምህርት ክፍል ኃላፊ</string>
+    <string name="role_college_admin">የኮሌጅ/ፋኩልቲ አስተዳዳሪ</string>
+    <string name="role_sys_admin">የስርዓት አስተዳዳሪ</string>
+
+    <!-- Sentiment -->
+    <string name="sentiment_positive">አዎንታዊ</string>
+    <string name="sentiment_negative">አሉታዊ</string>
+    <string name="sentiment_neutral">ገለልተኛ</string>
+    <string name="sentiment_analysis">የAI ስሜት ትንተና</string>
+    <string name="confidence_score">እርግጠኝነት</string>
+    <string name="detected_language">የተለየ ቋንቋ</string>
+    <string name="extracted_keywords">ቁልፍ ቃላት</string>
+    <string name="identified_topic">ርዕስ</string>
+
+    <!-- Feedback Form -->
+    <string name="college">ኮሌጅ / ፋኩልቲ</string>
+    <string name="department">ትምህርት ክፍል</string>
+    <string name="academic_program">የትምህርት ፕሮግራም</string>
+    <string name="academic_year">የትምህርት ዘመን</string>
+    <string name="semester">ሴሚስተር</string>
+    <string name="course">ኮርስ</string>
+    <string name="feedback_category">የአስተያየት ምድብ</string>
+    <string name="feedback_subject">ርዕሰ ጉዳይ</string>
+    <string name="feedback_description">የአስተያየት ዝርዝር</string>
+    <string name="feedback_language">የአስተያየት ቋንቋ</string>
+    <string name="rating">የአገልግሎት ደረጃ</string>
+    <string name="anonymous_option">ማንነትን ሳይገልጹ ያስገቡ</string>
+    <string name="anonymous_privacy_note">ማንነትን ሳይገልጹ ሲያስገቡ የተማሪው ማንነት ከተቋሙ መረጃ ሙሉ በሙሉ ይለያል። መምህራንና አስተዳዳሪዎች ማን እንደላከው ማየት አይችሉም።</string>
+    <string name="submission_confirmation">አስተያየትዎ በAI ተተንትኖ በደህንነት ተመዝግቧል።</string>
+    <string name="report_technical_issue">የቴክኒክ ችግር ያሳውቁ</string>
+
+    <!-- Validation Messages -->
+    <string name="err_subject_short">እባክዎ ርዕሰ ጉዳይ ያስገቡ (ቢያንስ 2 ፊደላት)።</string>
+    <string name="err_description_short">እባክዎ ዝርዝር አስተያየት ያስገቡ (ቢያንስ 5 ፊደላት)።</string>
+    <string name="err_select_unit">እባክዎ ኮሌጅ እና ትምህርት ክፍል ይምረጡ።</string>
+    <string name="err_name_short">ሙሉ ስም ቢያንስ 2 ፊደላት መሆን አለበት።</string>
+
+    <!-- Decision Support & Admin -->
+    <string name="decision_support">የAI ውሳኔ ድጋፍ</string>
+    <string name="generate_ai_recommendations">ተንትን እና የAI ምክረ ሀሳቦችን አመንጭ</string>
+    <string name="ai_suggested_badge">በAI የተጠቆመ</string>
+    <string name="management_approved_badge">የአመራር ውሳኔ</string>
+    <string name="user_management">የተጠቃሚዎች እና ሚናዎች አስተዳደር</string>
+    <string name="institutional_structure">ተቋማዊ መዋቅር</string>
+    <string name="audit_logs">የኦዲት መዝገቦች</string>
+    <string name="export_pdf">PDF ሪፖርት አውጣ</string>
+    <string name="export_excel">Excel (CSV) አውጣ</string>
+    <string name="demo_data_badge">የማሳያ ናሙና ውሂብ (ሊዋቀር የሚችል)</string>
+    <string name="load_demo_dataset">የናሙና መዋቅር እና መረጃ ጫን</string>
+</resources>
